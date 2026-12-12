@@ -40,7 +40,8 @@ st.info("Two specialist agents + one coordinator | DuckDuckGo news + Yahoo Finan
 
 with st.sidebar:
     st.header("Mission Control")
-    api_key = st.text_input("Groq API key", value=os.getenv("GROQ_API_KEY", ""), type="password")
+    user_key = st.text_input("Groq API key (optional)", type="password", placeholder="Leave empty to use the app's key")
+    api_key = user_key or os.getenv("GROQ_API_KEY", "")
     model_id = st.selectbox("Model", ["openai/gpt-oss-20b", "openai/gpt-oss-120b"], index=0)
     ticker = st.text_input("Company ticker (e.g. NVDA, AAPL, TSLA)", value="NVDA").strip().upper() or "NVDA"
     mode = st.radio("Who should answer?", ["Team: News + Finance", "Stock specialist", "News specialist"], index=0)
